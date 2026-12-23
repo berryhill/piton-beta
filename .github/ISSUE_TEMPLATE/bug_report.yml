@@ -1,0 +1,62 @@
+name: Bug Report
+description: Report a crash, install problem, CAD geometry issue, or CLI/MCP bug in Piton Beta
+labels: ["bug"]
+body:
+  - type: textarea
+    id: summary
+    attributes:
+      label: What happened?
+      description: A clear and concise description of the bug.
+      placeholder: Describe what went wrong...
+    validations:
+      required: true
+
+  - type: dropdown
+    id: platform
+    attributes:
+      label: Operating System & Architecture
+      options:
+        - macOS (Apple Silicon / arm64)
+        - macOS (Intel / x64)
+        - Linux (x64)
+        - Linux (arm64)
+        - Windows (x64)
+    validations:
+      required: true
+
+  - type: textarea
+    id: doctor
+    attributes:
+      label: Piton version & doctor output
+      description: Paste the output of `piton version` and `piton doctor` (strip any personal paths if desired).
+      render: text
+    validations:
+      required: false
+
+  - type: textarea
+    id: repro
+    attributes:
+      label: Steps to reproduce
+      description: Commands, UI actions, or MCP tool calls that reproduce the issue.
+      placeholder: |
+        1. Run `piton start --open`
+        2. ...
+    validations:
+      required: true
+
+  - type: textarea
+    id: expected
+    attributes:
+      label: Expected vs. actual behavior
+      placeholder: What did you expect to happen, and what happened instead?
+    validations:
+      required: false
+
+  - type: input
+    id: harness
+    attributes:
+      label: Agent harness (if applicable)
+      description: e.g., Claude Code, Codex CLI, Antigravity, OpenCode, Hermes, or N/A (browser/CLI only)
+      placeholder: N/A
+    validations:
+      required: false

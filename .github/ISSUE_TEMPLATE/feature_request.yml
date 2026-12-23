@@ -1,0 +1,35 @@
+name: Feature Request
+description: Suggest a CAD capability, CLI/MCP improvement, or agent skill enhancement for Piton
+labels: ["enhancement"]
+body:
+  - type: dropdown
+    id: area
+    attributes:
+      label: Area
+      options:
+        - CAD Modeling & Parts
+        - Assemblies, Mates & Kinematics
+        - LiDAR Terrain & Site Engineering
+        - Export (STEP / STL / 3MF / 2D Drawings)
+        - CLI & Installer
+        - Agent Skill & MCP Harness
+        - Viewport & UI
+        - Other
+    validations:
+      required: true
+
+  - type: textarea
+    id: problem
+    attributes:
+      label: Problem or workflow
+      description: Describe the mechanical design, assembly, or agent workflow you are trying to accomplish.
+    validations:
+      required: true
+
+  - type: textarea
+    id: proposal
+    attributes:
+      label: Proposed behavior
+      description: How should Piton behave, or what CLI/MCP/UI surface would solve this cleanly?
+    validations:
+      required: false
