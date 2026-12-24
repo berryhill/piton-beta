@@ -165,7 +165,54 @@ Pattern operations expand seed occurrences (including Rigid Sub-Assemblies) and 
 }
 ```
 - Listing a sub-assembly ID (`"jaw-sub"`) automatically explodes all child occurrences belonging to that sub-assembly together.
+- `occurrenceIds` may also reference any `roofThatch.id` so a GPU palm-thatch over-roof lifts cleanly with dashed trails in vertical exploded diagrams.
 - Drive live interpolation via `piton_set_exploded_view` (`factor: 0..1`).
+
+---
+
+## 5b. Non-B-Rep Organic Palm-Thatch Roof Cover (`kind: "roofThatch"`)
+
+Persist organic tropical palm-thatch / palapa / nipa / reed roof covers cleanly in `browser-typescript/v1` assembly source without bloating OpenCASCADE B-rep geometry, interference checks, BOM, Cut Lists, or STEP/STL/.3mf exports:
+
+```json
+{
+  "kind": "roofThatch",
+  "id": "palm-over-roof",
+  "name": "01 Palm Over-Roof",
+  "style": "palm-thatch",
+  "geometry": {
+    "kind": "gable",
+    "centerMm": [0, 0],
+    "ridgeLengthMm": 12400,
+    "spanMm": 9200,
+    "eaveElevationZMm": 3950,
+    "pitchDeg": 24,
+    "ridgeAxis": "X",
+    "ridgeGapMm": 220
+  },
+  "thicknessMm": 110,
+  "courseSpacingMm": 280,
+  "eaveFringeMm": 220,
+  "rakeFringeMm": 120,
+  "frondScatter": {
+    "enabled": true,
+    "density": "lush",
+    "weathered": 0.35,
+    "seed": 42
+  },
+  "paramExprs": {
+    "ridgeLengthMm": "roof_L",
+    "pitchDeg": "roof_pitch"
+  }
+}
+```
+
+- `style`: `"palm-thatch"` (default) | `"penca-palapa"` | `"nipa-palm"` | `"reed-thatch"`.
+- `geometry`:
+  - `kind: "gable"` shorthand (`centerMm: [x, y]`, `ridgeLengthMm`, `spanMm`, `eaveElevationZMm`, `pitchDeg`, optional `ridgeAxis: "X" | "Y"`, optional `ridgeGapMm` to leave crisp clearance for a ventilated metal ridge cap).
+  - OR `kind: "planes"` explicit slopes (`planes: [{ originMm: [x, y, z], widthMm, slopeRunMm, pitchDeg, yawDeg }]`, where `originMm` is the center of the eave edge on the soffit underside).
+- `paramExprs`: bind Global Parameters using either gable shorthands (`ridgeLengthMm`, `spanMm`, `eaveElevationZMm`, `pitchDeg`, `ridgeGapMm`) or explicit paths (`geometry.ridgeLengthMm`, `geometry.planes.0.pitchDeg`, `thicknessMm`, `courseSpacingMm`, `eaveFringeMm`, `rakeFringeMm`).
+- **Rendering & Integration**: clean stepped massing envelope in `"engineering"`/`"shaded"`, fibrous triplanar PBR bed + dark veranda soffit + single-draw-call GPU instanced drooping palm fronds & shaggy eave/rake fringes with soft shadows & section clipping in `"realistic"`; lifts cleanly in `explodeStep`; toggles, ghosts (X-Ray), and solos via `piton_manage_layers` (`includeRoofThatch`, `roofThatchIds`, or natural-language queries `"palm"`, `"thatch"`, `"over-roof"`); reports non-fabricated sloped area (`m²` / `sq ft`) and estimated dead load (`kg` / `lb` at ~22 kg/m²) in `piton_assembly_report` (`roofCoverTakeoff`).
 
 ---
 

@@ -1,0 +1,11 @@
+Piton
+Copyright 2026 Piton contributors
+
+This product includes software developed by the Piton contributors
+(https://github.com/berryhill/piton).
+
+Third-party open-source components bundled in Piton source builds and
+pre-built release distributions—including OpenCASCADE Technology via
+replicad-opencascadejs (LGPL-2.1-only), Manifold (Apache-2.0),
+SQLite WASM (Apache-2.0), Three.js (MIT), React (MIT), geotiff.js (MIT),
+and the Node.js runtime (MIT)—are attributed in THIRD_PARTY_LICENSES.md.

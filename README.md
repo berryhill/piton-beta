@@ -102,3 +102,9 @@ Please open an issue in [Issues](https://github.com/berryhill/piton-beta/issues/
 - **Local browser authority:** Authored CAD feature source (`browser-typescript/v1`) and immutable revisions live locally in your browser workspace.
 - **Human-in-the-loop by default:** Every committed revision starts with `review_state = needs_human_review`, `fabrication_release = false`, and `machine_actuation = false`.
 - **Exports are review artifacts:** STEP, STL, 3MF print plates, and 2D drawings never grant engineering approval or fabrication release automatically.
+
+---
+
+## License
+
+Piton is licensed under the [Apache License, Version 2.0](LICENSE) (see also [NOTICE](NOTICE)). Third-party open-source software bundled in Piton releases—including OpenCASCADE Technology via `replicad-opencascadejs` (`LGPL-2.1-only`), Manifold (`Apache-2.0`), SQLite WASM (`Apache-2.0`), Three.js (`MIT`), React (`MIT`), `geotiff` (`MIT`), and the Node.js runtime—is attributed in [THIRD_PARTY_LICENSES.md](THIRD_PARTY_LICENSES.md).
