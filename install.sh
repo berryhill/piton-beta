@@ -123,6 +123,18 @@ ln -sfn "$DEST_DIR" "${INSTALL_DIR}/current"
 ln -sfn "${INSTALL_DIR}/current/bin/piton" "${BIN_DIR}/piton"
 ln -sfn "${INSTALL_DIR}/current/bin/piton-mcp" "${BIN_DIR}/piton-mcp"
 
+# Prune older releases beyond the active version + 2 rollback backups
+if [ -d "$RELEASES_DIR" ]; then
+  KEPT=0
+  for old_dir in $(ls -1dt "${RELEASES_DIR}"/v* 2>/dev/null || true); do
+    [ "$old_dir" = "$DEST_DIR" ] && continue
+    KEPT=$((KEPT + 1))
+    if [ "$KEPT" -gt 2 ]; then
+      rm -rf "$old_dir" 2>/dev/null || true
+    fi
+  done
+fi
+
 if [ "${PITON_SKIP_SKILL_SYNC:-0}" != "1" ] && [ -d "${INSTALL_DIR}/current/skills/piton" ]; then
   sync_skill_link() {
     target_dir="$1"

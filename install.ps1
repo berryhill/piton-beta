@@ -92,6 +92,13 @@ try {
   Set-Content -Path (Join-Path $BinDir 'piton.cmd') -Value $PitonShim -Encoding ASCII -NoNewline
   Set-Content -Path (Join-Path $BinDir 'piton-mcp.cmd') -Value $McpShim -Encoding ASCII -NoNewline
 
+  # Prune older releases beyond active version + 2 rollback backups
+  Get-ChildItem -Path $ReleasesDir -Directory -Filter 'v*' -ErrorAction SilentlyContinue |
+    Where-Object { $_.FullName -ne $DestDir } |
+    Sort-Object LastWriteTime -Descending |
+    Select-Object -Skip 2 |
+    ForEach-Object { Remove-Item -Path $_.FullName -Recurse -Force -ErrorAction SilentlyContinue }
+
   $SkillSource = Join-Path $DestDir 'skills\piton'
   if (($env:PITON_SKIP_SKILL_SYNC -ne '1') -and (Test-Path $SkillSource)) {
     $CurrentSkillDir = Join-Path $InstallDir 'current\skills\piton'

@@ -43,6 +43,10 @@ piton start --open
 
 # Print installed version and release metadata
 piton version
+
+# Check for or install the latest release (updates CLI, workbench & skills)
+piton update --check
+piton update
 ```
 
 Once the workbench is open in your browser, you can drive it from any terminal or MCP-compatible agent harness:
