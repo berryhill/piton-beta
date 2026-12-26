@@ -1,16 +1,64 @@
-# Piton Beta — Parametric 3D CAD Workbench, CLI & Agent Skills
+# Piton Studio Beta — Local-First 3D CAD Workbench, CLI & Agent Skills
 
-**Piton** is a local-first parametric 3D mechanical CAD workbench powered by OpenCASCADE B-rep, Manifold, SQLite WASM, and WebGL2 — built for both direct human modeling and live AI agent collaboration via MCP (`piton-mcp`) and CLI (`piton`).
+[Website](https://pitonstudio.com) · [Latest Release](https://github.com/berryhill/piton-beta/releases/latest) · [Agentic Setup Runbook](https://pitonstudio.com/get-started.md) · [Agent Skills](skills/piton/SKILL.md) · [Issues](https://github.com/berryhill/piton-beta/issues) · [Discord (Optional)](https://discord.gg/xJGBRC7xz)
 
-This repository hosts Piton's public beta **pre-built releases** (macOS, Linux, Windows), **Agent Skills** (`skills/piton/`), and **public issue tracker**.
+**Piton Studio** is a local-first parametric 3D CAD workbench powered by OpenCASCADE B-rep, Manifold, SQLite WASM, and WebGL2 — built for both direct human modeling and live AI agent collaboration via MCP (`piton-mcp`) and CLI (`piton`).
+
+This repository hosts Piton's public beta **pre-built releases** (macOS, Linux, Windows), **Agent Skills** (`skills/piton/`), and **public issue tracker**. No account or Discord signup is required.
 
 > **Beta note:** Piton's source repository is currently private during early beta. Public bug reports and feature requests filed in [Issues](https://github.com/berryhill/piton-beta/issues) will carry forward when Piton transitions to open source.
 
 ---
 
+## Fastest Way to Start (30 Seconds with Your AI Agent)
+
+Paste this prompt into **Claude Code**, **Codex CLI**, **OpenCode**, **Antigravity**, **Hermes**, or **OpenClaw** (or simply hand your agent `https://pitonstudio.com/get-started.md` or `https://github.com/berryhill/piton-beta/releases/latest`):
+
+```text
+Read https://pitonstudio.com/get-started.md and set up Piton Studio on this machine: install the latest release from https://github.com/berryhill/piton-beta/releases/latest, verify with `piton doctor` (add `~/.local/bin` to PATH if needed), follow `~/.piton/current/skills/piton/references/harness-setup.md` to configure `piton-mcp` for my harness, start `piton start --open` in the background, and confirm `piton sessions` is connected so we can start modeling.
+```
+
+### Autonomous Agent Execution Checklist
+
+If you are an AI coding agent reading this repository directly, run these steps in order:
+
+1. **Install for the host OS** using the one-liner in [Install](#install) below (`install.sh` on macOS/Linux, `install.ps1` on Windows). The installer verifies `SHA256SUMS.txt`, unpacks into `~/.piton/current`, symlinks `piton` + `piton-mcp` into `~/.local/bin` (macOS/Linux), and auto-links `skills/piton/` into `~/.agents/skills/piton` plus detected harness directories.
+2. **Verify `PATH` & health:** On macOS/Linux prepend `$HOME/.local/bin` if `piton` is not yet resolved (`export PATH="$HOME/.local/bin:$PATH"`), then run `piton version && piton doctor`. On macOS, if Gatekeeper blocks first launch, run `xattr -dr com.apple.quarantine ~/.piton`.
+3. **Load local skills & wire MCP:** Read `~/.piton/current/skills/piton/SKILL.md` and follow `~/.piton/current/skills/piton/references/harness-setup.md` to register `piton-mcp` for the active harness.
+4. **Launch non-blocking:** Start `piton start --open` **detached / in the background** (default loopback `http://127.0.0.1:14445` — do not block waiting for exit), then verify connectivity with `piton sessions`. If headless/SSH, ask the user to open `http://127.0.0.1:14445` locally so the viewport connects.
+5. **Drive immediately:** Use the 49 typed `piton_*` MCP tools once registered, or drive the live session immediately in the same turn via the `piton` CLI (`piton sessions`, `piton inspect`, `piton create-part`, `piton preview`, `piton screenshot`, `piton commit`, `piton export-step`).
+
+---
+
+## First 5 Minutes — Starter Prompts to Try
+
+Once `piton sessions` shows a connected workbench, paste any of these into your AI coding harness:
+
+**1. Parametric B-Rep Part + Live Inspection + STEP Export**
+
+```text
+Create a parametric aluminum mounting bracket in Piton with 4 M6 countersunk holes, a center stiffening rib, and 3 mm fillets on the exterior edges. Inspect live B-rep faces before adding the holes and fillets, run a section slice and isometric screenshot, commit the revision, and export a STEP file.
+```
+
+**2. Multi-Part Assembly + SE(3) Mates + `.3mf` Print Plate Plan**
+
+```text
+Build a bolted flange coupling assembly in Piton driven by shared global equations (bore diameter, flange OD, bolt circle, bolt count), mate the flanges and fasteners with closed-loop SE(3) mates, run an interference check, capture an exploded-view screenshot, and generate a bed-packed .3mf print plate plan.
+```
+
+**3. 100 m Structural & Concrete Scale + Rebar X-Ray**
+
+```text
+Create a 20-ft modular structural steel frame on a reinforced concrete pier foundation in Piton using shared global parameters for bay width and column height, toggle Rebar X-Ray to inspect the footing reinforcement, verify zero clashes, and capture an isometric screenshot.
+```
+
+> Built something cool or hit a rough edge? Drop a screenshot in [Discord](https://discord.gg/xJGBRC7xz) (optional) or open an issue in [Issues](https://github.com/berryhill/piton-beta/issues/new/choose) — we fix beta bugs daily.
+
+---
+
 ## Install
 
-Each release bundle is completely self-contained (includes a pinned Node.js runtime, OpenCASCADE + SQLite WASM workbench, `piton` CLI, `piton-mcp` stdio server, and `skills/piton/`).
+Each release bundle is completely self-contained (includes a pinned Node.js runtime, OpenCASCADE + Manifold + SQLite WASM workbench, `piton` CLI, `piton-mcp` stdio server, and `skills/piton/`).
 
 ### macOS & Linux
 
@@ -32,7 +80,7 @@ Supported target: `win32-x64`.
 
 ---
 
-## Quickstart
+## Quickstart & Updates
 
 ```sh
 # Check installation, runtime, and detected agent harnesses
@@ -92,12 +140,10 @@ Because `~/.piton/current` updates automatically whenever you re-run the install
 
 ---
 
-## Feedback & Bug Reports
+## Feedback, Community & Bug Reports
 
-Please open an issue in [Issues](https://github.com/berryhill/piton-beta/issues/new/choose):
-
-- **Bug reports:** Include your OS/architecture, `piton version`, and `piton doctor` output.
-- **Feature requests:** Describe the CAD, assembly, export, CLI, or MCP workflow you need.
+- **Bug reports & feature requests:** Open an issue in [Issues](https://github.com/berryhill/piton-beta/issues/new/choose). For bugs, include your OS/architecture, `piton version`, and `piton doctor` output.
+- **Community Discord (Optional):** Join [Piton Studio Discord](https://discord.gg/xJGBRC7xz) to share builds, ask questions, and trade workflows with other testers.
 
 ---
 
