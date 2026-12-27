@@ -144,6 +144,7 @@ Because `~/.piton/current` updates automatically whenever you re-run the install
 
 - **Bug reports & feature requests:** Open an issue in [Issues](https://github.com/berryhill/piton-beta/issues/new/choose). For bugs, include your OS/architecture, `piton version`, and `piton doctor` output.
 - **Community Discord (Optional):** Join [Piton Studio Discord](https://discord.gg/xJGBRC7xz) to share builds, ask questions, and trade workflows with other testers.
+- **MCP Directory:** Browse Piton Studio's MCP server listing and tool metadata on [Glama MCP Servers](https://glama.ai/mcp/servers/berryhill/piton-beta) ([directory](https://glama.ai/mcp/servers)).
 
 ---
 
