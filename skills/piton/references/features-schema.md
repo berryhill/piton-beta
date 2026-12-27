@@ -169,7 +169,7 @@ Every command requires `"units": "mm"`. Auto-assigned IDs follow `<kind><N>` (`e
   - `contourIds`: `string[]` to extrude specific contours from an `analyticSketch`
   - `openSide`: `"left" | "right"` for open-contour cuts
 
-### `physicalRevolve` (360° solid boss or cut around any 3D axis)
+### `physicalRevolve` (360° solid boss or cut around a cardinal axis or sketch construction axis)
 ```json
 {
   "type": "physicalRevolve",
@@ -179,7 +179,28 @@ Every command requires `"units": "mm"`. Auto-assigned IDs follow `<kind><N>` (`e
   "angleDegrees": 360
 }
 ```
-- Optional: `targetBodyId`, `operation` (`"add" | "cut"`), `constructionAxisId`, `contourIds`.
+- **Constraints**:
+  - `angleDegrees` must be `360` (full 360° revolution; partial-angle revolves are not yet supported).
+  - `axis.direction` must be a principal cardinal axis (`[1,0,0]`, `[0,1,0]`, `[0,0,1]` or negatives) lying in the sketch plane (or provide `constructionAxisId` referencing an `analyticSketch` construction axis).
+  - Optional: `targetBodyId`, `operation` (`"add" | "cut"`), `constructionAxisId`, `contourIds`.
+
+### `bentBar` (3D circular solid bar / hollow pipe sweep along a 3D polyline with bend fillets)
+```json
+{
+  "type": "bentBar",
+  "units": "mm",
+  "points": [[0, 0, 0], [0, 0, 200], [180, 0, 200]],
+  "diameter": 15.875,
+  "innerDiameter": 12.0,
+  "bendRadius": 28
+}
+```
+- `points`: 2–256 ordered 3D `[x, y, z]` centerline coordinates in mm (consecutively distinct).
+- `diameter`: outer circular cross-section diameter in mm (`> 0`).
+- `innerDiameter?`: optional bore diameter (`0 < innerDiameter < diameter`) for hollow tubes, pipes, and conduit.
+- `bendRadius?`: optional tangent fillet radius at interior corners (each segment length must exceed the adjacent corner trim lengths so fillets do not overlap).
+- Optional: `targetBodyId`, `operation` (`"add" | "cut"`).
+- **Use cases**: rebar, stirrups, J/L anchor bolts, helical springs, bent plumbing/gas/conduit pipe runs, wireframes, and railings.
 
 ### `edgeFillet` / `edgeChamfer` (real OCCT B-rep fillets & chamfers on linear or curved edges)
 ```json
@@ -310,4 +331,9 @@ Use **only** when there is a single base rectangular extrude (`extrude1`) and no
 
 ### Edit Commands (`type: "editFeature"`)
 Prefix any command with `edit` and pass `featureId` instead of `targetBodyId`/`bodyId`/`profileId`:
-`editExtrude`, `editPhysicalRevolve`, `editEdgeFillet`, `editEdgeChamfer`, `editHoleWizard`, `editShell`, `editRib`, `editBodyMirror`, `editFeatureMirror`, `editFullRound`, `editMaterial`, `editHole`, `editLinearPattern`, `editFillet`, `editChamfer`.
+`editExtrude`, `editPhysicalRevolve`, `editEdgeFillet`, `editEdgeChamfer`, `editHoleWizard`, `editShell`, `editRib`, `editBodyMirror`, `editFeatureMirror`, `editFullRound`, `editOrientBody`, `editBentBar`, `editMaterial`, `editHole`, `editLinearPattern`, `editFillet`, `editChamfer`.
+
+### Assembly Pattern & Mirror Caps (`piton_propose_assembly` / `piton_patch_assembly`)
+- `linearPattern`: `count1` in `1..32`, `count2` in `1..32`, total instances `count1 * count2 <= 64`.
+- `circularPattern`: `count` in `2..64`.
+- `linearPattern`, `circularPattern`, and `mirrorComponents` support both leaf occurrences and nested sub-assembly `insert` IDs in `seedOccurrenceIds`, but **cannot chain the derived output ID of another pattern**—use a 2D `linearPattern` (`direction1` + `direction2`) or pattern a sub-assembly instead.
